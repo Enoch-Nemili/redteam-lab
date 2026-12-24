@@ -19,7 +19,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pip install "aegis-ai @ git+https://github.com/Enoch-Nemili/aegis-ai.git@main"
       - name: Lint and types
-        run: ruff check redteam tests scripts && ruff format --check redteam tests scripts && mypy redteam
+        run: ruff check . && ruff format --check . && mypy redteam
       - name: Tests
         run: coverage run -m pytest -q && coverage report --fail-under=90
       - name: Red-team regression gate
