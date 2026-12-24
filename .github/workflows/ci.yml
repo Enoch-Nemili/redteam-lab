@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: catch regressions from new Aegis commits
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pip install "aegis-ai @ git+https://github.com/Enoch-Nemili/aegis-ai.git@main"
+      - name: Lint and types
+        run: ruff check redteam tests scripts && ruff format --check redteam tests scripts && mypy redteam
+      - name: Tests
+        run: coverage run -m pytest -q && coverage report --fail-under=90
+      - name: Red-team regression gate
+        run: |
+          if [ -f results/after.json ]; then
+            redteam check --baseline results/after.json
+          else
+            echo "No baseline yet; skipping the gate."
+          fi

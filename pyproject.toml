@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redteam-lab"
+version = "0.1.0"
+description = "Automated red-teaming for LLM guardrails: attack corpus, obfuscation mutations, PII-format variants, held-out evaluation and a CI regression gate."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Enoch Das Nemili" }]
+dependencies = ["pyyaml>=6", "click>=8.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "coverage>=7.5", "ruff>=0.4", "mypy>=1.10", "types-pyyaml"]
+
+[project.scripts]
+redteam = "redteam.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["redteam"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["redteam"]
