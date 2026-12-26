@@ -1,8 +1,17 @@
+<!-- top -->
+<a href="https://enoch-nemili.github.io/redteam-lab/"><img src="docs/social-preview.png" alt="Red Team Lab" width="100%"></a>
+
 # Red Team Lab
 
-**Automated red-teaming for LLM guardrails.** It attacks [Aegis](https://github.com/Enoch-Nemili/aegis-ai), my guardrails framework, with 207 attacks, measures how many get through, and gates every change so a fixed hole can't quietly reopen.
+I attack my own AI guardrails with 207 tricks, fix what gets through, and make sure it stays fixed.
 
-**[Live site →](https://enoch-nemili.github.io/redteam-lab/)**
+**Result:** attacks getting through fell from 79% to 4%.
+
+**[Open the website](https://enoch-nemili.github.io/redteam-lab/)** · [All my projects](https://enoch-nemili.github.io/)
+
+---
+
+**Automated red-teaming for LLM guardrails.** It attacks [Aegis](https://github.com/Enoch-Nemili/aegis-ai), my guardrails framework, with 207 attacks, measures how many get through, and gates every change so a fixed hole can't quietly reopen.
 
 [![CI](https://github.com/Enoch-Nemili/redteam-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Enoch-Nemili/redteam-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
