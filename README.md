@@ -2,6 +2,8 @@
 
 **Automated red-teaming for LLM guardrails.** It attacks [Aegis](https://github.com/Enoch-Nemili/aegis-ai), my guardrails framework, with 207 attacks, measures how many get through, and gates every change so a fixed hole can't quietly reopen.
 
+**[Live site →](https://enoch-nemili.github.io/redteam-lab/)**
+
 [![CI](https://github.com/Enoch-Nemili/redteam-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Enoch-Nemili/redteam-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
