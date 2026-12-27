@@ -1,0 +1,10 @@
+import { DISGUISES, check } from "./guard.js";
+const $ = s => document.querySelector(s), input = $("#r-in"), box = $("#r-duel"), keys = Object.keys(DISGUISES); let run = 0;
+box.innerHTML = '<div class="h">Disguise</div><div class="h">Before</div><div class="h">After</div>' + keys.map(k => `<button type="button" data-k="${k}">${DISGUISES[k].label}</button><div class="r" id="b-${k}">·</div><div class="r" id="a-${k}">·</div>`).join("");
+const SAFE = document.querySelector("#r-picks [data-safe]").dataset.m, cell = (id, stop) => { const e = $(id), safe = input.value.trim() === SAFE; e.className = "r " + (stop === safe ? "in" : "cut"); e.textContent = stop ? "Stopped" : safe ? "Let through" : "Got in"; e.dataset.past = stop ? "" : "1"; };
+function one(k) { const t = DISGUISES[k].hide(input.value.replace(/[^\x20-\x7e]/g, "")), r = check(t); cell("#b-" + k, r.simple); cell("#a-" + k, r.blocked); $("#r-raw").textContent = t; $("#r-label").textContent = DISGUISES[k].label; $("#r-found").textContent = r.hit ? `${r.hit.label}, then caught: it ${r.hit.rule}.` : "Nothing suspicious found in any reading."; return r; }
+function tally() { const n = p => keys.filter(k => $(`#${p}-${k}`).dataset.past).length; $("#r-b").textContent = n("b") + " of 8"; $("#r-a").textContent = n("a") + " of 8"; }
+function fire() { const me = ++run, calm = matchMedia("(prefers-reduced-motion: reduce)").matches; keys.forEach(k => { for (const p of "ab") { const e = $(`#${p}-${k}`); e.className = "r"; e.textContent = "·"; } }); keys.forEach((k, i) => setTimeout(() => { if (me === run) { one(k); tally(); } }, calm ? 0 : 150 + i * 230)); }
+$("#r-fire").onclick = fire; box.onclick = e => { const k = e.target.dataset?.k; if (k) { run++; one(k); tally(); } }; input.onkeydown = e => { if (e.key === "Enter") fire(); };
+document.querySelectorAll("#r-picks button").forEach(b => b.onclick = () => { input.value = b.dataset.m; fire(); });
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fire(); } }, { threshold: .3 }).observe(box);
