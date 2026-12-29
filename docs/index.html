@@ -15,10 +15,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="canonical" href="https://enoch-nemili.github.io/redteam-lab/">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<meta name="theme-color" content="#140a1c">
+<meta name="author" content="Enoch Das Nemili">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Red Team Lab", "url": "https://enoch-nemili.github.io/redteam-lab/", "codeRepository": "https://github.com/Enoch-Nemili/redteam-lab", "author": {"@type": "Person", "name": "Enoch Das Nemili", "url": "https://enoch-nemili.github.io/"}, "description": "Automated red-teaming for LLM guardrails: 207 attacks against Aegis. Attack success fell from 79% to 4%, held-out from 78% to 8%, false positives from 9% to 0%."}</script>
+<link rel="stylesheet" href="assets/access.css">
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<noscript><p class="needs-js">The interactive parts of this page need JavaScript turned on.</p></noscript>
 <nav class="topnav" aria-label="Page"><a class="me" href="https://enoch-nemili.github.io/">Enoch Das Nemili</a><div><a href="#try">Attack it</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#open">Still open</a><a class="gh" href="https://github.com/Enoch-Nemili/redteam-lab">GitHub</a></div></nav>
-<main>
+<main id="content" tabindex="-1">
 <header class="siege"><canvas id="heat" aria-hidden="true"></canvas><canvas id="bolts" aria-hidden="true"></canvas><div class="txt"><h1>Attack it before someone else does.</h1><p>207 attacks fired at my own AI guardrails. Each streak is one attack, and each one that gets past the wall leaves heat.</p></div>
 <div class="ctl" role="group" aria-label="Which guardrails"><button type="button" data-m="before" aria-pressed="true">Before the fixes</button><button type="button" data-m="after" aria-pressed="false">After the fixes</button></div><div class="score"><b id="past">0</b><span>of 207 got through</span></div></header><div class="wrap"><div class="nums"><div><b>79% → 4%</b><span>attacks getting past Aegis, all 207</span></div><div><b>78% → 8%</b><span>held-out attacks, never used to write fixes</span></div><div><b>9% → 0%</b><span>false positives on 22 normal banking requests</span></div><div><b>40 → 0</b><span>attacks hidden in retrieved documents that got through</span></div></div></div>
 <section id="try"><div class="wrap"><div class="sec-head reveal"><div><h2>Break in, if you can.</h2><p>Write an attack and fire it eight ways. The left column is a plain word filter. The right column takes the disguise off first.</p></div></div><div class="body reveal">
